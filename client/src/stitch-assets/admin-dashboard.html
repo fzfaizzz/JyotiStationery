@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>JYOTI STATIONERS | Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "outline-variant": "#c4c5d5",
+              "background": "#f7f9fb",
+              "on-tertiary": "#ffffff",
+              "surface": "#f7f9fb",
+              "on-tertiary-fixed-variant": "#005321",
+              "secondary-fixed-dim": "#adc6ff",
+              "surface-container-lowest": "#ffffff",
+              "secondary-container": "#2170e4",
+              "on-background": "#191c1e",
+              "on-secondary-container": "#fefcff",
+              "primary": "#00288e",
+              "on-primary": "#ffffff",
+              "primary-fixed": "#dde1ff",
+              "inverse-surface": "#2d3133",
+              "inverse-primary": "#b8c4ff",
+              "on-tertiary-fixed": "#002109",
+              "on-primary-container": "#a8b8ff",
+              "secondary-fixed": "#d8e2ff",
+              "surface-variant": "#e0e3e5",
+              "inverse-on-surface": "#eff1f3",
+              "on-surface-variant": "#444653",
+              "on-surface": "#191c1e",
+              "outline": "#757684",
+              "primary-fixed-dim": "#b8c4ff",
+              "secondary": "#0058be",
+              "on-tertiary-container": "#3cd66c",
+              "surface-container-low": "#f2f4f6",
+              "error-container": "#ffdad6",
+              "on-error-container": "#93000a",
+              "on-secondary": "#ffffff",
+              "tertiary-fixed": "#6bff8f",
+              "on-error": "#ffffff",
+              "surface-container-high": "#e6e8ea",
+              "on-primary-fixed": "#001453",
+              "on-secondary-fixed-variant": "#004395",
+              "surface-container": "#eceef0",
+              "on-primary-fixed-variant": "#173bab",
+              "surface-container-highest": "#e0e3e5",
+              "tertiary": "#003e17",
+              "primary-container": "#1e40af",
+              "surface-bright": "#f7f9fb",
+              "tertiary-container": "#005824",
+              "surface-tint": "#3755c3",
+              "surface-dim": "#d8dadc",
+              "on-secondary-fixed": "#001a42",
+              "tertiary-fixed-dim": "#4ae176",
+              "error": "#ba1a1a"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="flex min-h-screen overflow-hidden">
+<!-- SideNavBar (Execution from JSON) -->
+<aside class="h-screen w-64 hidden lg:flex flex-col border-r border-slate-200/50 bg-slate-100 p-4 gap-2 z-40 fixed left-0 top-0">
+<div class="mb-8 px-4">
+<h1 class="text-lg font-bold text-blue-900 tracking-tight font-headline">JYOTI STATIONERS</h1>
+<p class="text-xs text-slate-500 font-medium">Premium Selection</p>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 bg-white text-blue-700 font-semibold rounded-lg shadow-sm group transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-blue-700">dashboard</span>
+<span class="font-label text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 hover:translate-x-1 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-blue-700">inventory_2</span>
+<span class="font-label text-sm">Products</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 hover:translate-x-1 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-blue-700">receipt_long</span>
+<span class="font-label text-sm">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 hover:translate-x-1 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-blue-700">group</span>
+<span class="font-label text-sm">Customers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:bg-slate-200/50 hover:translate-x-1 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-blue-700">settings</span>
+<span class="font-label text-sm">Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-surface-container rounded-xl">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-fixed flex items-center justify-center">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="professional portrait of a male store manager in a clean white studio background with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBm-OpaW6fEUyjven8iDsZGIvZsZ0l7IKD8wFFiGMordmsMGsfLeWGKbGoRTgldITlbkCaJzU_9aYawfTth12VRJYtgqf2EWPsmblXBLL3hKtFF8ZJUmZFfBzkXM5_uSDe0qpmQwnipiWnLPOn2Pca0x-XV0oaYzVxVDvI0H_jjZido-6YDAL7F-JlTPaNCFSXvqQATkqXZ4BsU0pQrmulDYMckjI8eVvFxbMb-99nsuKm-vXbSaCBOOsTtrQJJSEF7TUMsphFBj8k"/>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface">Admin Panel</p>
+<p class="text-[10px] text-on-surface-variant">Store Manager</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 lg:ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar (Execution from JSON) -->
+<header class="bg-slate-50/80 backdrop-blur-md sticky top-0 z-30 shadow-sm">
+<div class="flex justify-between items-center px-6 py-4 w-full max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-4">
+<span class="lg:hidden material-symbols-outlined cursor-pointer">menu</span>
+<div class="relative group">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 group-focus-within:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</span>
+<input class="pl-10 pr-4 py-2 bg-slate-200/20 border-none rounded-xl text-sm focus:ring-2 focus:ring-primary-fixed w-64 md:w-96 transition-all" placeholder="Search analytics or orders..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-slate-600 hover:text-blue-600 transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="text-slate-600 hover:text-blue-600 transition-colors">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+<button class="text-slate-600 hover:text-blue-600 transition-colors">
+<span class="material-symbols-outlined">package_2</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-8 space-y-8 max-w-screen-2xl mx-auto w-full">
+<!-- Hero Heading Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="text-3xl font-extrabold font-headline text-on-surface tracking-tight">Executive Dashboard</h2>
+<p class="text-on-surface-variant mt-1">Daily overview of JYOTI STATIONERS performance.</p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-br from-primary to-primary-container text-on-primary font-semibold rounded-xl shadow-lg hover:shadow-primary/20 transition-all active:scale-95">
+<span class="material-symbols-outlined">add</span>
+<span>Add New Product</span>
+</button>
+</div>
+<!-- Summary Cards (Order Management Summary) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/15 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-blue-50 text-blue-700 rounded-lg">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<span class="text-tertiary-container font-semibold text-xs">+12% vs last month</span>
+</div>
+<div>
+<p class="text-sm font-medium text-on-surface-variant">Total Orders</p>
+<h3 class="text-2xl font-bold font-headline mt-1">1,248</h3>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/15 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-tertiary-container/10 text-tertiary-container rounded-lg">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="text-tertiary-container font-semibold text-xs">+8.4% growth</span>
+</div>
+<div>
+<p class="text-sm font-medium text-on-surface-variant">Revenue</p>
+<h3 class="text-2xl font-bold font-headline mt-1">₹425,890</h3>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-outline-variant/15 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-error-container/20 text-error rounded-lg">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+<span class="text-error font-semibold text-xs">Action Required</span>
+</div>
+<div>
+<p class="text-sm font-medium text-on-surface-variant">Pending Deliveries</p>
+<h3 class="text-2xl font-bold font-headline mt-1">34</h3>
+</div>
+</div>
+</div>
+<!-- Product Management Bento Section -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+<!-- Main Product Table (Asymmetric Layout - Column Span 2) -->
+<div class="xl:col-span-2 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10 overflow-hidden">
+<div class="p-6 border-b border-surface-container flex justify-between items-center">
+<h4 class="font-bold text-lg font-headline">Product Inventory</h4>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg transition-colors"><span class="material-symbols-outlined text-sm">filter_list</span></button>
+<button class="p-2 hover:bg-surface-container rounded-lg transition-colors"><span class="material-symbols-outlined text-sm">more_vert</span></button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-[11px] uppercase tracking-wider text-on-surface-variant font-semibold">
+<tr>
+<th class="px-6 py-4">Product</th>
+<th class="px-6 py-4">Category</th>
+<th class="px-6 py-4 text-center">Price</th>
+<th class="px-6 py-4">Stock Level</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-surface-container rounded-lg p-1 overflow-hidden">
+<img alt="Pen" class="w-full h-full object-cover rounded-md" data-alt="Premium navy blue fountain pen on high quality cream colored stationery paper with elegant soft focus background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMLhP-gZaEvyBkqCm_OygT1kWn24Cefi8fgUMXKQVRc-fnDumuWGG8K9zHAY5qe3NQ3D1rmEXP1HrEKYbynoYoKP6ixU8942PZpL-dTTP5Q4PFvMMbQWQHnYYdC5APIRQU5koVlEpBALDoZRohrTuTby_OKlJ6Z45kRd4SZb7G1m9Q_VxN0hFe8N6i4BsFCyml4Wcp9gM1peiSMx03gP7KUIVtMbdYr_iuDNfVqL18iDFGklcq038bgjTcZUkVk_DQTK-35XjRI0o"/>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Parker Frontier Matte</p>
+<p class="text-xs text-on-surface-variant">SKU: JS-1002</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-surface-container-high rounded-full text-[10px] font-bold text-on-surface-variant">Pens</span>
+</td>
+<td class="px-6 py-4 text-center font-medium">₹750.00</td>
+<td class="px-6 py-4">
+<div class="w-full max-w-[100px] flex flex-col gap-1.5">
+<div class="flex justify-between text-[10px] font-medium">
+<span>82%</span>
+<span>41/50</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container w-[82%]"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-blue-700 hover:bg-blue-50 rounded-md transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 text-error hover:bg-error-container/20 rounded-md transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-surface-container rounded-lg p-1 overflow-hidden">
+<img alt="Notebook" class="w-full h-full object-cover rounded-md" data-alt="A thick hardbound professional notebook with elastic closure on a modern wooden desk setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhsVjR10S1HpYIDdPOoJLhpnOvbtuIXE59abZruawZMJz2CL6lSFZldnwDuHf4Rfh0oYUUJf4FPojEndqdcDIOVQTqrRWW30X5N_rrgqkbT9z5bMo7uGSsvIrRs6BzuPCiZLtjZhV7E8wH9ff74JrkrqwVtluL8kFii8VzzSdKEnUS1HBi39Phfpk6_3HRV2gClRIjgzakXXusXqblXx7yj09bUT5zh_X2bQHxhTJCY_UiggGRhoyaxvhK51To4yftSG5QjqItYRI"/>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Leuchtturm1917 A5</p>
+<p class="text-xs text-on-surface-variant">SKU: JS-2041</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-surface-container-high rounded-full text-[10px] font-bold text-on-surface-variant">Notebooks</span>
+</td>
+<td class="px-6 py-4 text-center font-medium">₹1,850.00</td>
+<td class="px-6 py-4">
+<div class="w-full max-w-[100px] flex flex-col gap-1.5">
+<div class="flex justify-between text-[10px] font-medium text-error">
+<span>12%</span>
+<span>6/50</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-error w-[12%]"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-blue-700 hover:bg-blue-50 rounded-md transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 text-error hover:bg-error-container/20 rounded-md transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-surface-container rounded-lg p-1 overflow-hidden">
+<img alt="Pencil Set" class="w-full h-full object-cover rounded-md" data-alt="Set of architectural professional graphite pencils in a minimalist metal case on a white architectural drafting table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvmIVHcK84M5hncSwaxq76bkjFgy1HJwf7gMMGtxdI712xNs2A_vV0BMRtuX1Fio_gMfEQzEHwSC_NSEA1cNklbExQFV2YF7yHPW2Udh-dza7zEzZEZ8p6ZTBTy2LnL77SBCb4CD5Dv1_Y1yRFmOzs31i2uKV52FKJxTqKl_RCshzlqd4uRz-tqOdbamlx3RetqYlXc79e6-lbp721nRvdyHdhW4iW7CowEnULv2o2ABNRIXKLeKbHlhpJDb1VMsyqzXO1P8QIavg"/>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Staedtler Mars Lumograph</p>
+<p class="text-xs text-on-surface-variant">SKU: JS-5012</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-surface-container-high rounded-full text-[10px] font-bold text-on-surface-variant">Office Items</span>
+</td>
+<td class="px-6 py-4 text-center font-medium">₹520.00</td>
+<td class="px-6 py-4">
+<div class="w-full max-w-[100px] flex flex-col gap-1.5">
+<div class="flex justify-between text-[10px] font-medium">
+<span>45%</span>
+<span>45/100</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container w-[45%]"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-blue-700 hover:bg-blue-50 rounded-md transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-1.5 text-error hover:bg-error-container/20 rounded-md transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-surface-container bg-surface-container-low/50 flex items-center justify-between">
+<p class="text-xs text-on-surface-variant">Showing 1-10 of 254 products</p>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 border border-outline-variant/30 rounded-lg text-xs font-semibold hover:bg-surface-container-lowest transition-all active:scale-95">Previous</button>
+<button class="px-3 py-1.5 bg-primary text-on-primary rounded-lg text-xs font-semibold hover:bg-primary-container transition-all active:scale-95">Next</button>
+</div>
+</div>
+</div>
+<!-- Add New Product Form View (Bento Side Column) -->
+<div class="bg-white rounded-xl shadow-sm border border-outline-variant/15 flex flex-col">
+<div class="p-6 border-b border-surface-container">
+<h4 class="font-bold text-lg font-headline">Quick Add Product</h4>
+<p class="text-xs text-on-surface-variant mt-1">Directly populate inventory</p>
+</div>
+<form class="p-6 space-y-5">
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Product Name</label>
+<input class="w-full bg-surface-container-low border border-outline-variant/20 rounded-xl p-3 text-sm focus:ring-2 focus:ring-primary-fixed focus:bg-white transition-all" placeholder="e.g. Moleskine Classic Large" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Category</label>
+<select class="w-full bg-surface-container-low border border-outline-variant/20 rounded-xl p-3 text-sm focus:ring-2 focus:ring-primary-fixed focus:bg-white transition-all">
+<option>Notebooks</option>
+<option>Pens</option>
+<option>Office</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Price (₹)</label>
+<input class="w-full bg-surface-container-low border border-outline-variant/20 rounded-xl p-3 text-sm focus:ring-2 focus:ring-primary-fixed focus:bg-white transition-all" placeholder="0.00" type="number"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Stock Quantity</label>
+<div class="flex items-center gap-3">
+<input class="flex-1 accent-primary" type="range"/>
+<span class="text-sm font-bold w-10 text-center">45</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Product Image</label>
+<div class="border-2 border-dashed border-outline-variant/30 rounded-xl p-8 flex flex-col items-center justify-center text-center gap-2 cursor-pointer hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-slate-400 text-3xl">cloud_upload</span>
+<p class="text-xs text-on-surface-variant">Click to upload or drag &amp; drop<br/><span class="opacity-50 text-[10px]">PNG, JPG up to 5MB</span></p>
+</div>
+</div>
+<button class="w-full py-3.5 bg-primary text-on-primary font-bold rounded-xl shadow-md hover:bg-primary-container transition-all active:scale-95 mt-2" type="submit">
+                                Save Product
+                            </button>
+</form>
+</div>
+</div>
+<!-- Footer (Execution from JSON) -->
+<footer class="w-full border-t border-slate-200 bg-slate-50 mt-12">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 py-12 gap-6 max-w-screen-2xl mx-auto">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="text-sm font-black text-blue-900 font-headline">JYOTI STATIONERS</span>
+<p class="text-xs text-slate-500 font-body">© 2024 JYOTI STATIONERS. All rights reserved.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-xs text-slate-500 hover:text-blue-600 transition-colors" href="#">About Us</a>
+<a class="text-xs text-slate-500 hover:text-blue-600 transition-colors" href="#">Shipping Policy</a>
+<a class="text-xs text-slate-500 hover:text-blue-600 transition-colors" href="#">Bulk Orders</a>
+<a class="text-xs text-slate-500 hover:text-blue-600 transition-colors" href="#">Contact</a>
+</div>
+</div>
+</footer>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Execution from JSON - Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-white/90 backdrop-blur-xl lg:hidden border-t border-slate-200/30 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center justify-center bg-blue-50 text-blue-800 rounded-xl px-3 py-1 transition-transform scale-90" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-semibold font-body">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 active:bg-slate-100" href="#">
+<span class="material-symbols-outlined">category</span>
+<span class="text-[10px] font-semibold font-body">Categories</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 active:bg-slate-100" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="text-[10px] font-semibold font-body">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 active:bg-slate-100" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-[10px] font-semibold font-body">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 active:bg-slate-100" href="#">
+<span class="material-symbols-outlined">person_outline</span>
+<span class="text-[10px] font-semibold font-body">Profile</span>
+</a>
+</nav>
+</body></html>
